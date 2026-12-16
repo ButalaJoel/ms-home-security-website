@@ -3,6 +3,7 @@ import { EmptyState, Faq, HeroButton, PageHero, SectionTitle, wrap } from "../co
 import RequestForm, { CONTACT_FIELDS, UG_DISTRICT_HINT } from "../components/common/RequestForm.tsx";
 import { SOLUTION_PAGES } from "../config/solutions.ts";
 import { useShop } from "../context/ShopContext.tsx";
+import { PROJECTS } from "../config/projects.ts";
 
 const STEPS = [
   { icon: CalendarCheck, title: "Site survey", text: "We visit, look at the site with you and agree what should be covered." },
@@ -102,7 +103,38 @@ export function ProjectsPage() {
     <>
       <PageHero crumbs={[{ label: "Installation", to: "/installation" }, { label: "Our projects" }]} title="Our projects" intro="Installations we've completed for homes, businesses and organisations across Uganda." />
       <section className={wrap + " py-16"}>
-        <EmptyState icon={Wrench} title="Project photos are on the way" text="We're adding photos of our recent installations. Want to see similar work near you? Ask us and we'll share examples." action={{ label: "Request a site survey", to: "/installation#request" }} />
+        {PROJECTS.length === 0 ? (
+          <EmptyState icon={Wrench} title="Project photos are on the way" text="We're adding photos of our recent installations. Want to see similar work near you? Ask us and we'll share examples." action={{ label: "Request a site survey", to: "/installation#request" }} />
+        ) : (
+          <div className="space-y-16">
+            {PROJECTS.map(p => (
+              <article key={p.id} id={p.id} className="scroll-mt-28">
+                <p className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-brand-dark">{p.service}</p>
+                <h2 className="mt-2 text-[26px] font-bold leading-tight sm:text-[32px]">{p.title}</h2>
+                <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-[14.5px] text-ink-soft">
+                  <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4 text-brand" />{p.place}</span>
+                  <span className="inline-flex items-center gap-1.5"><Home className="h-4 w-4 text-brand" />{p.client}</span>
+                  <span className="inline-flex items-center gap-1.5"><CalendarCheck className="h-4 w-4 text-brand" />{p.date}</span>
+                </p>
+                <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-ink-soft">{p.summary}</p>
+                <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+                  {p.videos.map(v => (
+                    <figure key={v.src}>
+                      {/* Vertical phone videos; nothing downloads until the visitor presses play. */}
+                      <video className="aspect-[9/16] w-full rounded-2xl bg-night object-cover" src={v.src} poster={v.poster} controls playsInline preload="none" />
+                      <figcaption className="mt-2.5 text-[14px] font-medium text-ink-soft">{v.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </article>
+            ))}
+            <div className="rounded-2xl bg-paper px-6 py-10 text-center">
+              <h3 className="text-[20px] font-bold">Want something similar at your place?</h3>
+              <p className="mx-auto mt-2 max-w-md text-[15px] text-ink-soft">We install anywhere in Uganda. Start with a free site survey.</p>
+              <div className="mt-6"><HeroButton to="/installation#request">Request a site survey</HeroButton></div>
+            </div>
+          </div>
+        )}
       </section>
     </>
   );
