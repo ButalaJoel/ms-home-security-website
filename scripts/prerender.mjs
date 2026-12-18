@@ -162,7 +162,7 @@ for (const p of products.filter((p) => safeId(p.id))) {
             url: `${SITE}/product/${encodeURIComponent(p.id)}`,
             priceCurrency: "UGX",
             price: p.price,
-            availability: p.stock === "available_to_order" ? "https://schema.org/BackOrder" : p.stock === "low_stock" ? "https://schema.org/LimitedAvailability" : "https://schema.org/InStock",
+            availability: p.stock === "available_to_order" ? "https://schema.org/BackOrder" : "https://schema.org/InStock",
             seller: { "@type": "Organization", name: NAME },
           },
         }

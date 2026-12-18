@@ -20,7 +20,8 @@ async function getJson<T extends ApiEnvelope>(path: string): Promise<T> {
 
 export async function fetchProducts(): Promise<PublicProduct[]> {
   const body = await getJson<ApiEnvelope & { products: PublicProduct[] }>("/api/public/products");
-  return body.products;
+  // The shop doesn't want visitors to see "Low stock", so those items show as plain "In stock".
+  return body.products.map(p => (p.stock === "low_stock" ? { ...p, stock: "in_stock" } : p));
 }
 
 export async function fetchBusiness(): Promise<BusinessDetails> {
